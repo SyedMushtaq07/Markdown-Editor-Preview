@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ink — Markdown Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">ink</span>
+      </div>
+      <div class="doc-title-wrap">
+        <input class="doc-title" id="docTitle" value="Untitled Document" spellcheck="false" />
+        <span class="save-indicator" id="saveIndicator">Saved</span>
+      </div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <button class="tb-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button class="tb-btn" data-cmd="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button class="tb-btn" data-cmd="strikethrough" title="Strikethrough"><s>S</s></button>
+      <div class="tb-divider"></div>
+      <button class="tb-btn" data-cmd="h1" title="Heading 1">H1</button>
+      <button class="tb-btn" data-cmd="h2" title="Heading 2">H2</button>
+      <button class="tb-btn" data-cmd="h3" title="Heading 3">H3</button>
+      <div class="tb-divider"></div>
+      <button class="tb-btn" data-cmd="ul" title="Bullet List">≡</button>
+      <button class="tb-btn" data-cmd="ol" title="Numbered List">1.</button>
+      <button class="tb-btn" data-cmd="quote" title="Blockquote">"</button>
+      <button class="tb-btn" data-cmd="code" title="Inline Code">&lt;/&gt;</button>
+      <button class="tb-btn" data-cmd="codeblock" title="Code Block">```</button>
+      <div class="tb-divider"></div>
+      <button class="tb-btn" data-cmd="link" title="Link">🔗</button>
+      <button class="tb-btn" data-cmd="hr" title="Horizontal Rule">—</button>
+      <button class="tb-btn" data-cmd="table" title="Insert Table">⊞</button>
+    </div>
+
+    <div class="header-right">
+      <div class="stats" id="stats">0 words · 0 lines</div>
+      <button class="tb-btn" id="themeBtn" title="Toggle Theme">◑</button>
+      <div class="view-toggle">
+        <button class="view-btn active" id="splitBtn" title="Split View">⊟</button>
+        <button class="view-btn" id="editBtn" title="Editor Only">✎</button>
+        <button class="view-btn" id="previewBtn" title="Preview Only">◻</button>
+      </div>
+      <button class="btn-export" id="exportBtn">Export ↓</button>
+    </div>
+  </header>
+
+  <!-- EDITOR LAYOUT -->
+  <div class="editor-layout" id="editorLayout">
+
+    <!-- EDITOR PANE -->
+    <div class="pane editor-pane" id="editorPane">
+      <div class="pane-label">MARKDOWN</div>
+      <textarea class="editor" id="editor" spellcheck="false" placeholder="Start writing…"></textarea>
+      <div class="line-numbers" id="lineNumbers"></div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider" id="divider"></div>
+
+    <!-- PREVIEW PANE -->
+    <div class="pane preview-pane" id="previewPane">
+      <div class="pane-label">PREVIEW</div>
+      <div class="preview" id="preview"></div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="statusbar">
+    <div class="sb-left">
+      <span id="cursorPos">Ln 1, Col 1</span>
+      <span class="sb-dot">·</span>
+      <span>Markdown</span>
+    </div>
+    <div class="sb-right">
+      <span id="readTime">0 min read</span>
+      <span class="sb-dot">·</span>
+      <span id="charCount">0 chars</span>
+    </div>
+  </div>
+
+  <!-- EXPORT DROPDOWN -->
+  <div class="export-menu hidden" id="exportMenu">
+    <button data-export="md">Download .md</button>
+    <button data-export="html">Download .html</button>
+    <button data-export="txt">Download .txt</button>
+    <button data-export="copy">Copy HTML</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
